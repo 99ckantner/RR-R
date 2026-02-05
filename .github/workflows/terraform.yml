@@ -2,8 +2,6 @@ name: Terraform Plan
 
 on:
   push:
-    paths:
-      - "iac/terraform/**"
 
 jobs:
   terraform:
