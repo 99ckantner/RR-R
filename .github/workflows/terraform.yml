@@ -1,0 +1,29 @@
+name: Terraform Plan
+
+on:
+  push:
+    paths:
+      - "iac/terraform/**"
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.6
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: iac/terraform
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: iac/terraform
+
+      - name: Terraform Plan
+        run: terraform plan
+        working-directory: iac/terraform
